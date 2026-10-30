@@ -1,0 +1,4 @@
+plugin/frontend/node_modules/
+plugin/dist/
+__pycache__/
+.DS_Store
