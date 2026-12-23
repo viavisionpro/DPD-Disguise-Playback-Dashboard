@@ -53,7 +53,7 @@ const audioPosition=computed(()=>['media-prefix','media-suffix','layer-meta','me
         <span id="on-air" class="badge on-air" :class="{'is-off':!main.onAir}">{{main.onAir===null?'● NO DATA':main.onAir?'● ON AIR':'● OFF AIR'}}</span><span class="badge active-badge">ACTIVE</span>
         <div class="play-mode-group"><span class="field-label">PLAY MODE</span><span id="main-play-mode" class="play-mode">{{safe(main.playMode)}}</span></div>
       </aside>
-      <div id="main-active-rows" class="rows active-rows"><LayerRows :items="main.active" :limit="3" :simple="view==='simple'" :audio-position="audioPosition"/></div>
+      <div id="main-active-rows" class="rows active-rows"><LayerRows :items="main.active" :active-pending="main.transportAvailable===true &amp;&amp; main.activeMembership?.available===false" :limit="3" :simple="view==='simple'" :audio-position="audioPosition"/></div>
     </section>
     <section class="simple-next-zone" aria-label="Next media">
       <aside class="status-column"><span class="badge next-badge">NEXT</span>
@@ -67,7 +67,7 @@ const audioPosition=computed(()=>['media-prefix','media-suffix','layer-meta','me
     <aside class="status-column"><span class="badge active-badge">ACTIVE</span>
       <div class="play-mode-group"><span class="field-label">PLAY MODE</span><span id="second-play-mode" class="play-mode">{{safe(second.playMode)}}</span></div>
     </aside>
-    <div id="second-active-rows" class="rows active-rows"><LayerRows :items="second.active" :limit="1" :simple="view==='simple'" :audio-position="audioPosition"/></div>
+    <div id="second-active-rows" class="rows active-rows"><LayerRows :items="second.active" :active-pending="second.transportAvailable===true &amp;&amp; second.activeMembership?.available===false" :limit="1" :simple="view==='simple'" :audio-position="audioPosition"/></div>
   </section>
   <StatusFooter :state="state" :version="version" :links="links" :view="view" @diagnostics="$emit('diagnostics')"/>
 
@@ -110,7 +110,7 @@ const audioPosition=computed(()=>['media-prefix','media-suffix','layer-meta','me
   </section>
   <section id="main-active" class="active-section primary panel" aria-label="Active layers on the main transport">
     <aside class="status-column"><span id="on-air" class="badge on-air" :class="{'is-off':!main.onAir}">{{main.onAir===null?'● NO DATA':main.onAir?'● ON AIR':'● OFF AIR'}}</span><span class="badge active-badge">ACTIVE</span><div class="play-mode-group"><span class="field-label">PLAY MODE</span><span id="main-play-mode" class="badge play-mode">{{safe(main.playMode)}}</span></div></aside>
-    <div id="main-active-rows" class="rows active-rows"><LayerRows :items="main.active" :limit="3" :simple="view==='simple'" :audio-position="audioPosition"/></div>
+    <div id="main-active-rows" class="rows active-rows"><LayerRows :items="main.active" :active-pending="main.transportAvailable===true &amp;&amp; main.activeMembership?.available===false" :limit="3" :simple="view==='simple'" :audio-position="audioPosition"/></div>
   </section>
   <section class="summary-section next panel" aria-label="Next">
     <aside class="summary-status"><span class="badge next-badge">NEXT</span></aside><div id="next-row" class="rows summary-rows"><LayerRows :items="main.next?[main.next]:[]" :limit="1" summary :simple="view==='simple'" :audio-position="audioPosition"/></div>
@@ -120,7 +120,7 @@ const audioPosition=computed(()=>['media-prefix','media-suffix','layer-meta','me
     <TransportHeading id="second-transport" class="transport" :timeline="second" :simple="view==='simple'" v-if="second.enabled!==false"/>
     <div class="active-section secondary-body">
       <aside class="status-column"><span class="badge active-badge">ACTIVE</span><div class="play-mode-group"><span class="field-label">PLAY MODE</span><span id="second-play-mode" class="badge play-mode">{{safe(second.playMode)}}</span></div></aside>
-      <div id="second-active-rows" class="rows active-rows"><LayerRows :items="second.active" :limit="1" :simple="view==='simple'" :audio-position="audioPosition"/></div>
+      <div id="second-active-rows" class="rows active-rows"><LayerRows :items="second.active" :active-pending="second.transportAvailable===true &amp;&amp; second.activeMembership?.available===false" :limit="1" :simple="view==='simple'" :audio-position="audioPosition"/></div>
     </div>
   </section>
   <StatusFooter :state="state" :version="version" :links="links" :view="view" @diagnostics="$emit('diagnostics')"/>

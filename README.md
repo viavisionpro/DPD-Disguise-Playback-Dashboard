@@ -25,23 +25,27 @@ Simple focuses on Active / Next and larger timers.
 
 ## Installation
 
-1. Download **DPD_v0.5.10_Plugin.zip** from [Releases](https://github.com/viavisionpro/DPD-Disguise-Playback-Dashboard/releases/latest).
-2. Extract the **DPD-0.5.10** folder into your project's **Plugins** folder. When
+1. Download **DPD_v0.5.23_Plugin.zip** from [Releases](https://github.com/viavisionpro/DPD-Disguise-Playback-Dashboard/releases/latest).
+2. Extract the **DPD-0.5.23** folder into your project's **Plugins** folder. When
    updating, close DPD and remove its previous folder from Plugins first.
 3. Open the project and choose **DPD - Plugin** from Designer's **Plugins** menu.
 
 With multiple transports, choose the main one on first launch. The project
-remembers the selection. Press **D** or click **DIAGNOSTICS** to change it later.
+remembers the selection. Click **DIAGNOSTICS** to change it later.
 
 For browser access, open the **Director's IP address**, then select DPD in the
 Designer web interface. Advanced opens by default; use the footer to switch
 between Advanced and Simple. Devices must have access to the Director's network.
 
-Targets **Designer r31+**; window size and layer colours confirmed on **r33.2.4**.
-Diagnostics opens within the current page. Designer still permits height resizing.
+DPD targets **Designer r31+**. This release was tested on **Designer r34.2.3 Starter for Windows**.
+Diagnostics opens within the current view.
 DPD monitors playback without controlling it; transport preferences are saved in
 the project. Video and Generative layers are displayed; timing for stills and
 generative content is approximate. The speaker marks an embedded audio track.
+
+## Event log
+
+In Designer's web launcher, **Copy log** copies the current window's log. To download a file, use **Copy browser link**, open the link in a separate tab, and choose **Save log** in that tab.
 
 ## License
 

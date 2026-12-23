@@ -18,6 +18,13 @@
   return {main:main.id,aux:list.length===2?list.find(t=>t.id!==main.id).id:aux?.id||null};
  }
  const NOTE_NAME='DPD_Plugin_Settings';
+ function parseNote(raw){
+  if(typeof raw!=='string')throw Error('Designer did not return DPD settings text.');
+  let record;
+  try{record=JSON.parse(raw);}catch(_){throw Error('DPD settings Note contains invalid JSON. See project Notes / '+NOTE_NAME+'.');}
+  if(!record||record.schema!==1||typeof record.revision!=='string')throw Error('Invalid DPD settings Note: '+NOTE_NAME);
+  return record;
+ }
  function persistenceScript(payload){
   // A named Designer resource is the shared authority. No generated file URL.
   // Execute is used only for initialization/conditional changes, never polling.
@@ -28,17 +35,20 @@
   async open(director,project){
    this.project=project||'';
    this.url=new URL('/api/session/note?name='+encodeURIComponent(NOTE_NAME),director.origin);
-   this.record=await this.write(null,true);
+   try{this.record=await this.read();}
+   catch(error){
+    if(![400,404].includes(error.httpStatus)&&!error.apiStatus)throw error;
+    const {result}=await this.client.json(new URL('/api/session/notes',director.origin).href);
+    if(!Array.isArray(result))throw error;
+    const note=result.find(entry=>entry.note?.name===NOTE_NAME);
+    if(note){this.record=parseNote(note.text);return this.record;}
+    return this.write(null,true);
+   }
    return this.record;
   }
   async read(){
    const response=await this.client.json(this.url.href);
-   const raw=response?.result?.text;
-   if(typeof raw!=='string')throw Error('Designer Notes API did not return DPD settings text.');
-   let record;
-   try{record=JSON.parse(raw);}catch(_){throw Error('DPD settings Note contains invalid JSON. See project Notes / '+NOTE_NAME+'.');}
-   if(!record||record.schema!==1||typeof record.revision!=='string')throw Error('Invalid DPD settings Note: '+NOTE_NAME);
-   return record;
+   return parseNote(response?.result?.text);
   }
   async write(selection,initialize=false,expectedRevision=null){
    const response=await this.client.json(this.client.director.origin+'/api/session/python/execute',4000,{
@@ -47,11 +57,11 @@
    let record=response.returnValue;
    if(typeof record==='string')record=JSON.parse(record);
    if(record?.conflict){this.record=record.record;throw Error('Shared transport choice changed in another window. Please try again.');}
-   if(!record||record.schema!==1||!record.revision)throw Error('Designer did not confirm saving DPD preferences.');
+   if(!record||record.schema!==1||typeof record.revision!=='string')throw Error('Designer did not confirm saving DPD preferences.');
    this.record=record;return record;
   }
   async save(list,selection,expectedRevision){return this.write(selectionRecord(list,selection),false,expectedRevision);}
  }
- const api={NOTE_NAME,selectionRecord,resolveSelection,persistenceScript,SharedPreferences};
+ const api={NOTE_NAME,selectionRecord,resolveSelection,parseNote,persistenceScript,SharedPreferences};
  if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.DPDPreferences=api;
 })(typeof window!=='undefined'?window:globalThis);

@@ -27,3 +27,6 @@ html,body{overflow:auto}#canvas{min-height:0;padding-bottom:0;overflow:visible}#
 .brand,.brand strong{font-weight:400}.brand{line-height:26px}.brand img{width:24px;height:24px}
 
 .brand,.brand-title{font-weight:400;font-synthesis:none}
+
+#diagnostics-link{border:0;padding:0;background:none;color:inherit;font:inherit;cursor:pointer}
+#diagnostics-link:hover{text-decoration:underline}

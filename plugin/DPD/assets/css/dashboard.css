@@ -259,3 +259,6 @@ html[data-view="advanced"] .motion-exit[data-motion-role="second"] { border-colo
 #diagnostic-action-result[hidden]{display:none}
 
 #diagnostics .divider{display:block;height:24px;width:1px;background:#41556b;margin:0 4px;flex:none}
+
+#diagnostics-link{border:0;padding:0;background:none;font:inherit;cursor:pointer}
+#diagnostics-link:hover{text-decoration:underline}

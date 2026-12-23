@@ -1,5 +1,10 @@
 # Changes
 
+## 0.5.23
+
+- **Reduced Live Update load.** DPD transfers and processes less media metadata during playback. It releases Live Update subscriptions when the dashboard closes.
+- **Copy or download the event log.** In Designer's web launcher, **Copy log** copies the current window's log. To download a file, click **Copy browser link**, open the link in a separate tab, and choose **Save log**. The file contains that tab's log.
+
 ## 0.5.10
 
 - Organize the installation folder: only entry, discovery, icon and README remain

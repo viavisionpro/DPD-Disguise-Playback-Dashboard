@@ -1,6 +1,6 @@
 {
   "name": "dpd-designer-plugin",
-  "version": "0.5.10",
+  "version": "0.5.23",
   "private": true,
   "type": "module",
   "scripts": {

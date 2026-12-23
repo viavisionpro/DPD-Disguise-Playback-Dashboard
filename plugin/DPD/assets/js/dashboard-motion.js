@@ -101,13 +101,18 @@
   }
   function cssNumber(name,fallback){const value=parseFloat(getComputedStyle(document.documentElement).getPropertyValue(name));return Number.isFinite(value)?value:fallback;}
   function run(element,frames,duration,{delay=0,direction='enter',onFinish=null}={}) {
-    if(typeof element?.animate!=='function')return null;
+    if(typeof element?.animate!=='function'){onFinish?.();return null;}
     try {
       const animation=element.animate(frames,{duration,delay,easing:'cubic-bezier(.2,.65,.3,1)',fill:'backwards'});
       animation.id='dashboard-handoff-'+direction;running.add(animation);
       animation.finished.catch(()=>{}).finally(()=>{running.delete(animation);if(onFinish)onFinish();});
       return animation;
-    } catch(error){lastSkip='Web Animations: '+error.message;log('UI animation failed',{error:lastSkip});return null;}
+    } catch(error){
+      onFinish?.();
+      lastSkip='Web Animations: '+error.message;
+      log('UI animation failed',{error:lastSkip});
+      return null;
+    }
   }
   function positionGhost(node,rect) {
     const canvas=document.getElementById('canvas'),c=geometry(canvas),scale=document.documentElement.dataset.view==='compact'?1:c.width/1920;
@@ -194,6 +199,7 @@
     const events=tracker.observe(view);
     if(view.connected===false)stopAll();else tracker.resetRoles.forEach(stopRole);
     oldPositions=new Map();
+    if(!events.length||disabledReason()){queued=events;return;}
     for(const role of ['main','second'])for(const row of document.getElementById(listId(role))?.children||[])
       if(row.dataset.rowKey)oldPositions.set(role+row.dataset.rowKey,geometry(row));
     queued=events.map(event=>{

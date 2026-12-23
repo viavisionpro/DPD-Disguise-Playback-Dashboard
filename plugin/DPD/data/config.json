@@ -1,5 +1,5 @@
 {
-  "_README": "DPD Plugin 0.5.10 for Designer r31+. Install in project/Plugins/DPD-0.5.10. Connection and transports are detected automatically. No JSON edits are required.",
+  "_README": "DPD Plugin 0.5.23 for Designer r31+. Install in project/Plugins/DPD-0.5.23. Connection and transports are detected automatically. No JSON edits are required.",
   "designer": {
     "_help_host": "Legacy default. Native setup uses the Designer-supplied director parameter or the HTTP page address; no IP editing is required.",
     "host": "127.0.0.1",
@@ -33,28 +33,29 @@
     }
   },
   "updates": {
-    "_help": "Live Update subscription intervals in milliseconds, identical to standalone 0.4.13.",
+    "_help": "Intervals in milliseconds. Whole-project metadata updates every 5 seconds; active timing remains responsive.",
     "transport_ms": 100,
     "active_layers_ms": 100,
     "video_details_ms": 500,
     "video_timing_ms": 250,
     "layers_ms": 1000,
     "sections_ms": 1000,
-    "schedule_ms": 1000,
+    "schedule_ms": 5000,
     "annotations_seconds": 10,
     "brightness_ms": 100,
     "outputs_ms": 100,
     "fps_ms": 1000,
     "fps_average_samples": 60,
-    "media_metadata_ms": 1000,
+    "media_metadata_ms": 5000,
     "_help_outputs": "LocalState.directorState().output is subscribed independently from transport and media timing. 0=FADE DOWN, 1=FADE UP, 2=HOLD.",
     "_help_fps": "Actual FPS on the connected Director via MonitoringManager. fps_average_samples=60 requests Designer's average of its latest 60 measurements, not 60 browser polls. Raw Actual/1 is logged and shown only in diagnostics. fps_ms=1000 controls subscription frequency. No cap at 60 FPS.",
     "_help_media_metadata": "Optional independent stream for Simple Next Duration. Reads VideoClip.transportDuration as Designer timecode, matched to the scheduled clip by resource UID. Unknown durations stay blank; section length is never used instead.",
-    "media_audio_ms": 1000,
-    "preview_brightness_ms": 1000,
+    "media_audio_ms": 5000,
+    "preview_brightness_ms": 5000,
     "_help_audio": "Independent read-only VideoClip.hasAudio metadata for Active/Previous/Next. The icon reports an embedded track, not audible output or file volume.",
     "_help_preview_brightness": "Reads the saved brightness sequence at the mapped media entry beat, before activation. Expression/Sockpuppet/external control stays unknown. Active brightness still uses the existing runtime subscription.",
-    "_help_future_layers": "layers_ms controls the read-only catalogue of all graphical leaves of each selected track. Next compares future layer and media entry beats chronologically; this catalogue never creates Active rows."
+    "_help_future_layers": "layers_ms controls the read-only catalogue of all graphical leaves of each selected track. Next compares future layer and media entry beats chronologically; this catalogue never creates Active rows.",
+    "media_versions_ms": 5000
   },
   "logic": {
     "_help_brightness": "Compatibility threshold used only when an adapter supplies brightness; this build uses TrackPlayer.activeLayers for current graphical layers.",
